@@ -16,17 +16,17 @@ interface SiteHeadProps {
     jsonLd?: object;
     /** Page-specific share image. Defaults to the site-wide og-image.png. */
     image?: { url: string; width: number; height: number; alt: string };
-    /** Page-specific favicon. Defaults to /favicon.ico. */
+    /** Page-specific favicon. Defaults to the KIS Studios mark (icon.svg + favicon.ico + apple-touch-icon). */
     icon?: string;
     /** Extra icon links (sized PNG favicons, apple-touch-icon). Replace `icon` when given. */
     icons?: { rel: 'icon' | 'apple-touch-icon'; href: string; sizes?: string; type?: string }[];
-    /** Browser bar colour on phones. Defaults to the studio pink. */
+    /** Browser bar colour on phones. Defaults to the studio navy. */
     themeColor?: string;
     /** Separate og:/twitter: title and description, when they should differ from the page title. */
     social?: { title: string; description: string };
 }
 
-export default function SiteHead({ title, description, path = '/', jsonLd, image, icon = '/favicon.ico', icons, themeColor = '#ec4899', social }: SiteHeadProps) {
+export default function SiteHead({ title, description, path = '/', jsonLd, image, icon, icons, themeColor = '#121A2B', social }: SiteHeadProps) {
     const url = `${SITE_URL}${path}`;
     const shareTitle = social?.title ?? title;
     const shareDescription = social?.description ?? description;
@@ -40,8 +40,15 @@ export default function SiteHead({ title, description, path = '/', jsonLd, image
             <meta name="theme-color" content={themeColor} />
             {icons ? (
                 icons.map((i) => <link key={`${i.rel}-${i.href}`} rel={i.rel} href={i.href} sizes={i.sizes} type={i.type} />)
-            ) : (
+            ) : icon ? (
                 <link rel="icon" href={icon} />
+            ) : (
+                <>
+                    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+                    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+                    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+                    <link rel="manifest" href="/site.webmanifest" />
+                </>
             )}
             <link rel="canonical" href={url} />
             {GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />}

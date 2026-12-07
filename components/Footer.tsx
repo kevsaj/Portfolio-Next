@@ -1,24 +1,74 @@
 import Link from 'next/link';
-import { CONTACT_EMAIL, REVIEW_URL } from '../utils/site';
+import { BOOKING_URL, CONTACT_EMAIL, REVIEW_URL } from '../utils/site';
+import Logo from './Logo';
+
+const columns: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+    {
+        title: 'Studio',
+        links: [
+            { href: '/#services', label: 'Services' },
+            { href: '/#process', label: 'How it works' },
+            { href: '/#work', label: 'Work' },
+            { href: '/#contact', label: 'Contact' },
+        ],
+    },
+    {
+        title: 'Things I made',
+        links: [
+            { href: '/loopbot', label: 'LoopBot game' },
+            { href: '/goodsprout', label: 'Goodsprout app' },
+            { href: '/hmi', label: 'Machine HMI case study' },
+        ],
+    },
+    {
+        title: 'Kevin',
+        links: [
+            { href: '/about', label: 'About & résumé' },
+            { href: 'https://github.com/kevsaj', label: 'GitHub', external: true },
+            { href: 'https://www.linkedin.com/in/kevin-sajan/', label: 'LinkedIn', external: true },
+        ],
+    },
+];
 
 export default function Footer() {
     return (
-        <footer className="border-t border-white/40 bg-white/40 dark:border-gray-700/50 dark:bg-gray-900/60">
-            <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-gray-600 dark:text-gray-400 md:flex-row md:items-center md:justify-between">
-                <p>© {new Date().getFullYear()} KIS Studios · Keep it simple · Kevin Sajan, Toronto</p>
-                <div className="flex flex-wrap gap-4">
-                    <Link href="/#services" className="hover:text-pink-600">Services</Link>
-                    <Link href="/about" className="hover:text-pink-600">About &amp; résumé</Link>
-                    <Link href="/goodsprout" className="hover:text-pink-600">Goodsprout</Link>
-                    <Link href="/loopbot" className="hover:text-pink-600">LoopBot</Link>
-                    <Link href="/#contact" className="hover:text-pink-600">Contact</Link>
-                    {REVIEW_URL && (
-                        <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="hover:text-pink-600">Review us on Google</a>
-                    )}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-pink-600">{CONTACT_EMAIL}</a>
-                    <a href="https://github.com/kevsaj" target="_blank" rel="noopener noreferrer" className="hover:text-pink-600">GitHub</a>
-                    <a href="https://www.linkedin.com/in/kevin-sajan/" target="_blank" rel="noopener noreferrer" className="hover:text-pink-600">LinkedIn</a>
+        <footer className="mt-12 border-t border-k-line/70 bg-k-surface/60">
+            <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+                <div>
+                    <div className="flex items-center gap-2.5">
+                        <Logo className="h-9 w-9" />
+                        <span className="font-wide text-lg font-extrabold">KIS Studios</span>
+                    </div>
+                    <p className="mt-3 max-w-xs text-k-muted">Keep it simple. Websites, apps, games and tools built by Kevin Sajan in Toronto.</p>
+                    <p className="mt-4 space-y-1 text-k-muted">
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="block font-medium text-k-ink underline decoration-k-line underline-offset-4 hover:decoration-k-amber">{CONTACT_EMAIL}</a>
+                        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="block font-medium text-k-ink underline decoration-k-line underline-offset-4 hover:decoration-k-amber">Book a free 30-minute call</a>
+                    </p>
                 </div>
+                {columns.map((c) => (
+                    <nav key={c.title} aria-label={c.title}>
+                        <h2 className="text-sm font-semibold text-k-ink">{c.title}</h2>
+                        <ul className="mt-3 space-y-1">
+                            {c.links.map((l) => (
+                                <li key={l.href}>
+                                    {l.external ? (
+                                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-k-muted hover:text-k-ink">{l.label}</a>
+                                    ) : (
+                                        <Link href={l.href} className="inline-flex min-h-10 items-center text-k-muted hover:text-k-ink">{l.label}</Link>
+                                    )}
+                                </li>
+                            ))}
+                            {c.title === 'Studio' && REVIEW_URL && (
+                                <li>
+                                    <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-k-muted hover:text-k-ink">Review us on Google</a>
+                                </li>
+                            )}
+                        </ul>
+                    </nav>
+                ))}
+            </div>
+            <div className="border-t border-k-line/60">
+                <p className="mx-auto max-w-6xl px-4 py-5 text-sm text-k-muted">© {new Date().getFullYear()} KIS Studios, Toronto</p>
             </div>
         </footer>
     );

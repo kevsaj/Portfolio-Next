@@ -1,28 +1,26 @@
 const problems = [
-    { q: '“My website is old, slow or doesn’t work on phones.”', a: 'I’ll rebuild it on a modern stack that loads fast and that you can update yourself.' },
-    { q: '“I want to sell online but don’t know where to start.”', a: 'We’ll set up a Shopify or custom store, payments and shipping, and get your first products live.' },
-    { q: '“My business runs on messy spreadsheets.”', a: 'I’ll move it into a proper database with a simple app or dashboard on top.' },
-    { q: '“I have an app idea but no technical team.”', a: 'We’ll scope a first version together, then I design, build and launch it.' },
-    { q: '“Nobody can find me on Google.”', a: 'I’ll fix the SEO basics, set up Google Business and analytics, and show you what’s working.' },
-    { q: '“I do the same boring task every day.”', a: 'If a computer can do it, I can probably automate it and give you those hours back.' },
+    { q: 'My website is old, slow or doesn’t work on phones.', a: 'I’ll rebuild it on a modern stack that loads fast and that you can update yourself.' },
+    { q: 'I want to sell online but don’t know where to start.', a: 'We’ll set up a Shopify or custom store, payments and shipping, and get your first products live.' },
+    { q: 'My business runs on messy spreadsheets.', a: 'I’ll move it into a proper database with a simple app or dashboard on top.' },
+    { q: 'I have an app idea but no technical team.', a: 'We’ll scope a first version together, then I design, build and launch it.' },
+    { q: 'Nobody can find me on Google.', a: 'I’ll fix the SEO basics, set up Google Business and analytics, and show you what’s working.' },
+    { q: 'I do the same boring task every day.', a: 'If a computer can do it, I can probably automate it and give you those hours back.' },
 ];
 
 export default function Problems() {
     return (
-        <section className="mx-auto max-w-6xl px-4 py-20">
-            <div className="rounded-3xl bg-gradient-to-br from-gray-900 to-gray-800 p-8 text-white shadow-2xl md:p-12 dark:from-gray-800 dark:to-gray-900">
-                <div className="mb-10 max-w-2xl">
-                    <p className="text-sm font-semibold uppercase tracking-widest text-pink-400">Sound familiar?</p>
-                    <h2 className="mt-2 text-3xl font-bold md:text-4xl">Stuck with your online presence? You&apos;re not alone.</h2>
-                </div>
-                <div className="grid gap-6 md:grid-cols-2">
+        <section aria-labelledby="problems-title" className="mx-auto max-w-6xl px-4 py-12">
+            <div className="rounded-2xl bg-k-panel p-8 text-k-onpanel md:p-12">
+                <h2 id="problems-title" className="font-wide max-w-2xl text-3xl font-extrabold md:text-4xl">Sound familiar?</h2>
+                <p className="mt-3 max-w-2xl text-lg text-k-onpanel/75">These are the things people usually come to me with, and what we do about them.</p>
+                <dl className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
                     {problems.map((p) => (
-                        <div key={p.q} className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10">
-                            <p className="font-semibold text-pink-200">{p.q}</p>
-                            <p className="mt-2 text-gray-300">{p.a}</p>
+                        <div key={p.q} className="border-l-2 border-k-amber/70 pl-5">
+                            <dt className="text-lg font-semibold">“{p.q}”</dt>
+                            <dd className="mt-2 text-k-onpanel/75">{p.a}</dd>
                         </div>
                     ))}
-                </div>
+                </dl>
             </div>
         </section>
     );

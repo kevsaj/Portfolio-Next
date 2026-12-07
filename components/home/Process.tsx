@@ -1,23 +1,27 @@
 const steps = [
-    { n: '01', title: 'Free chat', body: 'Tell me what you need or where you’re stuck. No jargon and no obligation.' },
-    { n: '02', title: 'Plan & quote', body: 'I map out what to build, how long it takes and what it costs, before any work starts.' },
-    { n: '03', title: 'Build together', body: 'You see progress early and often, and your feedback shapes every step.' },
-    { n: '04', title: 'Launch & support', body: 'I launch it, show you how it works, and stick around for updates and fixes.' },
+    { title: 'Free chat', body: 'Tell me what you need or where you’re stuck. No jargon and no obligation.' },
+    { title: 'Plan & quote', body: 'I map out what to build, how long it takes and what it costs, before any work starts.' },
+    { title: 'Build together', body: 'You see progress early and often, and your feedback shapes every step.' },
+    { title: 'Launch & support', body: 'I launch it, show you how it works, and stick around for updates and fixes.' },
 ];
 
 export default function Process() {
     return (
-        <section id="process" className="scroll-mt-24 mx-auto max-w-6xl px-4 py-20">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-                <p className="text-sm font-semibold uppercase tracking-widest text-pink-600 dark:text-pink-400">How it works</p>
-                <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">From idea to launch in four steps</h2>
-            </div>
-            <ol className="grid gap-6 md:grid-cols-4">
-                {steps.map((s) => (
-                    <li key={s.n} className="rounded-2xl border border-white/60 bg-white/70 p-6 dark:border-gray-700/60 dark:bg-gray-800/60">
-                        <span className="text-3xl font-extrabold bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">{s.n}</span>
-                        <h3 className="mt-3 text-lg font-bold text-gray-900 dark:text-white">{s.title}</h3>
-                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{s.body}</p>
+        <section id="process" aria-labelledby="process-title" className="mx-auto max-w-6xl px-4 py-20">
+            <h2 id="process-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">From idea to launch</h2>
+            <p className="mt-4 max-w-xl text-lg text-k-muted">Four steps, and you always know which one we&apos;re on.</p>
+            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
+                {/* The track that joins the steps: vertical on phones, horizontal on wider screens. */}
+                <span className="absolute bottom-4 left-[19px] top-4 w-[3px] bg-k-line md:bottom-auto md:left-5 md:right-5 md:top-[19px] md:h-[3px] md:w-auto" aria-hidden="true" />
+                {steps.map((s, i) => (
+                    <li key={s.title} className="relative flex gap-5 md:block">
+                        <span className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-[3px] font-bold ${i === 0 ? 'border-k-amber bg-k-amber text-[#121A2B]' : 'border-k-ink bg-k-bg text-k-ink'}`}>
+                            {i + 1}
+                        </span>
+                        <div className="md:mt-5">
+                            <h3 className="text-xl font-bold text-k-ink">{s.title}</h3>
+                            <p className="mt-2 text-k-muted">{s.body}</p>
+                        </div>
                     </li>
                 ))}
             </ol>
