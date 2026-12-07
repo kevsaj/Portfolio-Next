@@ -55,7 +55,7 @@ export default function LoopBotPress() {
                 themeColor={LOOPBOT_THEME_COLOR}
             />
             <SiteNav />
-            <main className="mx-auto max-w-5xl px-4 pt-12 pb-20">
+            <main id="main" className="mx-auto max-w-5xl px-4 pt-12 pb-20">
                 <Link href="/loopbot" className="text-sm font-semibold text-teal-700 hover:underline dark:text-[#7ff2e0]">
                     ← LoopBot
                 </Link>

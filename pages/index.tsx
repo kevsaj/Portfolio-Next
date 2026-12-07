@@ -11,7 +11,6 @@ import WhyMe from '../components/home/WhyMe'
 import CtaBanner from '../components/CtaBanner'
 import Projects from '../components/Projects'
 import Contact from '../components/Contact'
-import ScrollAnimation from '../components/ScrollAnimation'
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -70,13 +69,13 @@ export default function Home() {
         jsonLd={jsonLd}
       />
       <SiteNav />
-      <main>
+      <main id="main">
         <Hero />
-        <ScrollAnimation animation="fadeInUp"><Services /></ScrollAnimation>
-        <ScrollAnimation animation="fadeInUp"><Problems /></ScrollAnimation>
-        <ScrollAnimation animation="fadeInUp"><Process /></ScrollAnimation>
-        <ScrollAnimation animation="fadeInUp"><WhyMe /></ScrollAnimation>
-        <ScrollAnimation animation="fadeInUp"><Projects /></ScrollAnimation>
+        <Services />
+        <Problems />
+        <Process />
+        <WhyMe />
+        <Projects />
         <CtaBanner />
         <Contact />
       </main>

@@ -14,13 +14,13 @@ const groups = [
 export default function Skills() {
     return (
         <section id="skills" className="mx-auto max-w-6xl px-4 py-12">
-            <h2 className="mb-2 text-center text-3xl font-bold text-gray-900 dark:text-white">Skills & tools</h2>
+            <h2 className="mb-2 font-wide text-3xl font-extrabold text-k-ink md:text-4xl">Skills & tools</h2>
             <Icons />
             <dl className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
                 {groups.map((g) => (
-                    <div key={g.name} className="rounded-2xl border border-white/60 bg-white/70 p-5 dark:border-gray-700/60 dark:bg-gray-800/60">
-                        <dt className="font-bold text-gray-900 dark:text-white">{g.name}</dt>
-                        <dd className="mt-1 text-sm text-gray-600 dark:text-gray-300">{g.items}</dd>
+                    <div key={g.name} className="rounded-2xl border border-k-line bg-k-surface/70 p-5">
+                        <dt className="font-bold text-k-ink">{g.name}</dt>
+                        <dd className="mt-1 text-sm text-k-muted">{g.items}</dd>
                     </div>
                 ))}
             </dl>

@@ -19,7 +19,7 @@ export default function LegalPage({ title, description, path, effective, summary
         <>
             <SiteHead title={`${title} | Goodsprout`} description={description} path={path} />
             <SiteNav />
-            <main className="mx-auto max-w-3xl px-4 pt-12 pb-20">
+            <main id="main" className="mx-auto max-w-3xl px-4 pt-12 pb-20">
                 <Link href="/goodsprout" className="text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
                     ← Goodsprout
                 </Link>

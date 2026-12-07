@@ -6,7 +6,6 @@ import Skills from '../components/Skills'
 import WorkExperience from '../components/WorkExperience'
 import Education from '../components/Education'
 import CtaBanner from '../components/CtaBanner'
-import ScrollAnimation from '../components/ScrollAnimation'
 import { PERSONAL_PROFILES } from '../utils/site'
 
 const jsonLd = {
@@ -36,11 +35,11 @@ export default function About() {
         jsonLd={jsonLd}
       />
       <SiteNav />
-      <main>
+      <main id="main">
         <Intro />
-        <ScrollAnimation animation="fadeInUp"><WorkExperience /></ScrollAnimation>
-        <ScrollAnimation animation="fadeInUp"><Skills /></ScrollAnimation>
-        <ScrollAnimation animation="fadeInUp"><Education /></ScrollAnimation>
+        <WorkExperience />
+        <Skills />
+        <Education />
         <CtaBanner title="Hiring, or have a project in mind?" body="I’m open to software engineering roles, and I take on client projects through KIS Studios. Either way, let’s talk." />
       </main>
       <Footer />

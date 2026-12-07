@@ -15,23 +15,23 @@ const certifications = [
 export default function Education() {
     return (
         <section id="education" className="mx-auto max-w-5xl px-4 py-12">
-            <h2 className="mb-8 text-center text-3xl font-bold text-gray-900 dark:text-white">Education & certifications</h2>
+            <h2 className="mb-8 font-wide text-3xl font-extrabold text-k-ink md:text-4xl">Education & certifications</h2>
             <div className="grid gap-6 md:grid-cols-[1.5fr_1fr]">
                 <ul className="space-y-4">
                     {education.map((e) => (
-                        <li key={e.school} className="rounded-2xl border border-white/60 bg-white/70 p-5 dark:border-gray-700/60 dark:bg-gray-800/60">
+                        <li key={e.school} className="rounded-2xl border border-k-line bg-k-surface/70 p-5">
                             <div className="flex flex-col justify-between gap-1 sm:flex-row">
-                                <p className="font-bold text-gray-900 dark:text-white">{e.credential}</p>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">{e.years}</p>
+                                <p className="font-bold text-k-ink">{e.credential}</p>
+                                <p className="text-sm text-k-muted">{e.years}</p>
                             </div>
-                            <p className="text-sm text-purple-700 dark:text-purple-300">{e.school}</p>
-                            {e.detail && <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">{e.detail}</p>}
+                            <p className="text-sm text-k-amberink">{e.school}</p>
+                            {e.detail && <p className="mt-1 text-sm text-k-muted">{e.detail}</p>}
                         </li>
                     ))}
                 </ul>
-                <div className="rounded-2xl border border-white/60 bg-white/70 p-5 dark:border-gray-700/60 dark:bg-gray-800/60">
-                    <h3 className="mb-3 font-bold text-gray-900 dark:text-white">Certifications</h3>
-                    <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+                <div className="rounded-2xl border border-k-line bg-k-surface/70 p-5">
+                    <h3 className="mb-3 font-bold text-k-ink">Certifications</h3>
+                    <ul className="space-y-2 text-sm text-k-ink/85">
                         {certifications.map((c) => <li key={c}>• {c}</li>)}
                     </ul>
                 </div>

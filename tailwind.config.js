@@ -8,6 +8,26 @@ module.exports = {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-archivo)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        k: {
+          bg: 'rgb(var(--k-bg) / <alpha-value>)',
+          surface: 'rgb(var(--k-surface) / <alpha-value>)',
+          ink: 'rgb(var(--k-ink) / <alpha-value>)',
+          muted: 'rgb(var(--k-muted) / <alpha-value>)',
+          line: 'rgb(var(--k-line) / <alpha-value>)',
+          amber: 'rgb(var(--k-amber) / <alpha-value>)',
+          amberink: 'rgb(var(--k-amberink) / <alpha-value>)',
+          panel: 'rgb(var(--k-panel) / <alpha-value>)',
+          onpanel: 'rgb(var(--k-onpanel) / <alpha-value>)',
+          go: 'rgb(var(--k-go) / <alpha-value>)',
+        },
+      },
+      transitionTimingFunction: {
+        'out-quart': 'cubic-bezier(0.25, 1, 0.5, 1)',
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic':

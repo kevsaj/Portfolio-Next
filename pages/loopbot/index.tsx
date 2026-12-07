@@ -438,7 +438,7 @@ export default function LoopBot() {
                 </Head>
             )}
             <SiteNav />
-            <main>
+            <main id="main">
                 {/* 1. Hero */}
                 <section className="mx-auto max-w-6xl px-4 pt-8 pb-10 md:pt-12">
                     <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1b1d2a] to-[#2b2546] text-[#ece6f5] shadow-2xl">
@@ -530,10 +530,10 @@ export default function LoopBot() {
                         <figure className="mx-auto mt-10 max-w-3xl">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={TABLET_SHOT.src} alt="LoopBot on iPad: a floor in the tower" width={TABLET_SHOT.width} height={TABLET_SHOT.height} loading="lazy" className="h-auto w-full rounded-2xl border-[8px] border-[#0f1018] shadow-xl" />
-                            <figcaption className="mt-3 text-center text-sm italic text-gray-500 dark:text-gray-400">Also made for iPad and tablets.</figcaption>
+                            <figcaption className="mt-3 text-center text-sm italic text-gray-600 dark:text-gray-400">Also made for iPad and tablets.</figcaption>
                         </figure>
                     ) : (
-                        <p className="mt-6 text-center text-sm italic text-gray-500 dark:text-gray-400">Also made for iPad and tablets.</p>
+                        <p className="mt-6 text-center text-sm italic text-gray-600 dark:text-gray-400">Also made for iPad and tablets.</p>
                     )}
                 </section>
 

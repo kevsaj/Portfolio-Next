@@ -1,145 +1,104 @@
-@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;700&display=swap");
+
+/*
+ * KIS Studios design tokens ("control panel"): cool panel grey, navy ink, machine amber.
+ * Amber is a fill colour; amber text on light backgrounds uses --k-amberink for contrast.
+ */
+:root {
+  --k-bg: 231 234 238;
+  --k-surface: 246 247 249;
+  --k-ink: 18 26 43;
+  --k-muted: 74 84 104;
+  --k-line: 190 197 207;
+  --k-amber: 232 163 23;
+  --k-amberink: 133 86 0;
+  --k-panel: 18 26 43;
+  --k-onpanel: 232 236 242;
+  --k-go: 34 160 88;
+  color-scheme: light;
+}
+
+.dark {
+  --k-bg: 16 23 38;
+  --k-surface: 24 33 52;
+  --k-ink: 232 236 242;
+  --k-muted: 163 173 190;
+  --k-line: 52 65 92;
+  --k-amber: 242 181 58;
+  --k-amberink: 242 181 58;
+  --k-panel: 9 14 25;
+  --k-onpanel: 232 236 242;
+  --k-go: 74 222 128;
+  color-scheme: dark;
+}
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html,
 body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
   width: 100%;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body {
-  background-image:#ffb3b3;
-  background-image: radial-gradient(at 95% 92%, hsla(57, 83%, 91%, 1) 0, transparent 50%),
-    radial-gradient(at 98% 2%, hsla(220, 32%, 89%, 1) 0, transparent 50%),
-    radial-gradient(at 0% 50%, hsla(25, 85%, 93%, 1) 0, transparent 50%),
-    radial-gradient(at 40% 39%, hsla(9, 47%, 81%, 1) 0, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(52, 64%, 84%, 1) 0, transparent 50%),
-    radial-gradient(at 77% 66%, hsla(272, 83%, 91%, 1) 0, transparent 50%),
-    radial-gradient(at 0% 0%, hsla(15, 52%, 92%, 1) 0, transparent 50%);
-  animation: bg 20s cubic-bezier(0.77, 0, 0.175, 1) 20s infinite normal forwards;
+  overflow-x: clip;
+  background-color: rgb(var(--k-bg));
+  color: rgb(var(--k-ink));
 }
 
-/* Dark mode styles */
-.dark body {
-  background-image: radial-gradient(at 95% 92%, hsla(220, 30%, 15%, 1) 0, transparent 50%),
-    radial-gradient(at 98% 2%, hsla(240, 40%, 20%, 1) 0, transparent 50%),
-    radial-gradient(at 0% 50%, hsla(260, 30%, 18%, 1) 0, transparent 50%),
-    radial-gradient(at 40% 39%, hsla(280, 35%, 22%, 1) 0, transparent 50%),
-    radial-gradient(at 0% 100%, hsla(300, 25%, 16%, 1) 0, transparent 50%),
-    radial-gradient(at 77% 66%, hsla(320, 40%, 25%, 1) 0, transparent 50%),
-    radial-gradient(at 0% 0%, hsla(200, 30%, 12%, 1) 0, transparent 50%);
+/* One visible focus style everywhere, in amber with an ink halo so it shows on any background. */
+:focus-visible {
+  outline: 3px solid rgb(var(--k-amber));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Wide cut of Archivo for headings: reads like a machine nameplate. */
+.font-wide {
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.01em;
+}
+
+/* Faint blueprint grid used inside the console screen. */
+.blueprint {
+  background-image:
+    linear-gradient(rgb(var(--k-onpanel) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--k-onpanel) / 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Data moving along the console's wires. Off when reduced motion is requested. */
+.wire-flow {
+  animation: wire-flow 1.2s linear infinite;
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
 }
 
 a {
   color: inherit;
   text-decoration: none;
-}
-
-/* Logo Animation */
-@-webkit-keyframes color-rotate {
-  from {
-    -webkit-filter: hue-rotate(0deg);
-    filter: hue-rotate(0deg);
-  }
-
-  to {
-    -webkit-filter: hue-rotate(360deg);
-    filter: hue-rotate(360deg);
-  }
-}
-
-@keyframes color-rotate {
-  from {
-    -webkit-filter: hue-rotate(0deg);
-    filter: hue-rotate(0deg);
-  }
-
-  to {
-    -webkit-filter: hue-rotate(360deg);
-    filter: hue-rotate(360deg);
-  }
-}
-
-.logo:hover {
-  -webkit-animation: color-rotate 1s;
-  animation: color-rotate 1s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-direction: alternate;
-  animation-direction: alternate;
-}
-
-.title {
-  font-family: "Josefin Sans";
-  width: 100%;
-  height: 50vh;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.fonts {
-  font-size: clamp(3.75rem, 12vw, 12rem);
-  will-change: auto;
-  display: block;
-  text-align: center;
-  background-repeat: no-repeat;
-  background-image: url("https://products.ls.graphics/mesh-gradients/images/14.-Prim_1.jpg");
-  background-size: 200%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  animation: bg 8s cubic-bezier(0.77, 0, 0.175, 1) 2s infinite;
-}
-
-@keyframes bg {
-  0% {
-    background-position: 5% 5%;
-  }
-
-  25% {
-    background-position: 5% 95%;
-    background-size: 250%;
-  }
-
-  50% {
-    background-position: 95% 95%;
-    background-size: 150%;
-  }
-
-  75% {
-    background-position: 5% 95%;
-  }
-
-  100% {
-    background-position: 5% 5%;
-  }
-}
-
-/* 3D Flip Card Styles */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.transform-style-preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
 }
 
 @tailwind base;

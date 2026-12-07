@@ -65,55 +65,55 @@ export default function Hmi() {
         jsonLd={jsonLd}
       />
       <SiteNav />
-      <main className="mx-auto max-w-4xl px-4 pb-8 pt-16">
-        <p className="text-sm font-semibold uppercase tracking-widest text-pink-600 dark:text-pink-400">Case study · MacLean Engineering</p>
-        <h1 className="mt-2 text-4xl font-extrabold text-gray-900 dark:text-white md:text-5xl">Building operator screens for heavy machines</h1>
-        <p className="mt-4 text-lg text-gray-700 dark:text-gray-300">
+      <main id="main" className="mx-auto max-w-4xl px-4 pb-8 pt-16">
+        <p className="text-sm font-medium text-k-muted">Case study from my work at MacLean Engineering</p>
+        <h1 className="font-wide mt-2 text-4xl font-extrabold leading-tight text-k-ink md:text-5xl">Building operator screens for heavy machines</h1>
+        <p className="mt-4 text-lg text-k-ink/85">
           An HMI, or human-machine interface, is the screen an operator uses to run a machine. Since 2021 I&apos;ve worked on five of them for underground
           mining equipment, from in-cab displays on a battery-electric grader to tablet software for running machines by remote control.
           This is how that work is put together and what it has taught me.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           {['C++', 'Qt / QML', 'Python', 'OPC UA', 'Embedded Linux', 'Docker', 'CI/CD'].map((t) => (
-            <span key={t} className="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-200">{t}</span>
+            <span key={t} className="rounded-md bg-k-ink/5 px-2.5 py-1 text-sm font-medium text-k-ink ring-1 ring-inset ring-k-line">{t}</span>
           ))}
         </div>
 
         <section className="mt-14">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">From sensor to screen</h2>
-          <p className="mt-2 text-gray-700 dark:text-gray-300">Every value an operator sees passes through the same five layers. My work is mostly in the bottom three.</p>
+          <h2 className="font-wide text-2xl font-extrabold text-k-ink">From sensor to screen</h2>
+          <p className="mt-2 text-k-ink/85">Every value an operator sees passes through the same five layers. My work is mostly in the bottom three.</p>
           <ol className="mt-6 space-y-3">
             {layers.map((l, i) => (
               <li key={l.name}>
-                <div className={`rounded-2xl border p-5 ${i >= 2 ? 'border-pink-200 bg-pink-50/80 dark:border-pink-900/60 dark:bg-pink-950/30' : 'border-white/60 bg-white/70 dark:border-gray-700/60 dark:bg-gray-800/60'}`}>
-                  <p className="font-bold text-gray-900 dark:text-white">{l.name}</p>
-                  <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">{l.body}</p>
+                <div className={`rounded-2xl border p-5 ${i >= 2 ? 'border-k-amber/70 bg-k-amber/10' : 'border-k-line bg-k-surface/70'}`}>
+                  <p className="font-bold text-k-ink">{l.name}</p>
+                  <p className="mt-1 text-sm text-k-ink/85">{l.body}</p>
                 </div>
-                {i < layers.length - 1 && <p className="py-1 text-center text-gray-400" aria-hidden="true">↓</p>}
+                {i < layers.length - 1 && <p className="py-1 text-center text-k-muted" aria-hidden="true">↓</p>}
               </li>
             ))}
           </ol>
         </section>
 
         <section className="mt-14">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">What matters on a machine</h2>
+          <h2 className="font-wide text-2xl font-extrabold text-k-ink">What matters on a machine</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {principles.map((p) => (
-              <div key={p.title} className="rounded-2xl border border-white/60 bg-white/70 p-6 dark:border-gray-700/60 dark:bg-gray-800/60">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white">{p.title}</h3>
-                <p className="mt-2 text-gray-700 dark:text-gray-300">{p.body}</p>
+              <div key={p.title} className="rounded-2xl border border-k-line bg-k-surface/70 p-6">
+                <h3 className="text-lg font-bold text-k-ink">{p.title}</h3>
+                <p className="mt-2 text-k-ink/85">{p.body}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section className="mt-14">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Three problems, and how I solved them</h2>
+          <h2 className="font-wide text-2xl font-extrabold text-k-ink">Three problems, and how I solved them</h2>
           <div className="mt-6 space-y-6">
             {stories.map((s) => (
-              <article key={s.title} className="rounded-3xl border border-white/60 bg-white/80 p-7 shadow dark:border-gray-700/60 dark:bg-gray-800/70">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">{s.title}</h3>
-                <div className="mt-3 space-y-3 text-gray-700 dark:text-gray-300">
+              <article key={s.title} className="rounded-2xl border border-k-line bg-k-surface/70 p-7">
+                <h3 className="text-xl font-bold text-k-ink">{s.title}</h3>
+                <div className="mt-3 space-y-3 text-k-ink/85">
                   {s.body.map((para) => <p key={para}>{para}</p>)}
                 </div>
               </article>
@@ -121,14 +121,14 @@ export default function Hmi() {
           </div>
         </section>
 
-        <p className="mt-10 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-10 text-sm text-k-muted">
           This page describes my work in general terms. Screens, code and machine details belong to MacLean Engineering and are not shown here.
         </p>
         <p className="mt-6">
-          <Link href="/about" className="font-semibold text-pink-600 underline-offset-4 hover:underline dark:text-pink-400">← Back to my experience and résumé</Link>
+          <Link href="/about" className="font-semibold text-k-ink underline decoration-k-amber decoration-2 underline-offset-4 hover:decoration-4">← Back to my experience and résumé</Link>
         </p>
+        <div className="-mx-4 mt-6"><CtaBanner title="Need someone who can do this?" body="I’m open to software engineering roles, and I take on client projects through KIS Studios." /></div>
       </main>
-      <CtaBanner title="Need someone who can do this?" body="I’m open to software engineering roles, and I take on client projects through KIS Studios." />
       <Footer />
     </>
   )

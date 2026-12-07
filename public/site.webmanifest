@@ -1,0 +1,11 @@
+{
+  "name": "KIS Studios",
+  "short_name": "KIS Studios",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#121A2B",
+  "background_color": "#E7EAEE",
+  "display": "browser"
+}

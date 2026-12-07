@@ -22,25 +22,25 @@ function Job({ title, company, dates, bullets, tech, children }: {
     title: string; company: string; dates: string; bullets: React.ReactNode[]; tech: string[]; children?: React.ReactNode;
 }) {
     return (
-        <article className="rounded-3xl border border-white/60 bg-white/80 p-8 shadow-lg dark:border-gray-700/60 dark:bg-gray-800/70">
+        <article className="rounded-2xl border border-k-line bg-k-surface/70 p-6 md:p-8">
             <div className="mb-4 flex flex-col md:flex-row md:items-start md:justify-between">
                 <div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{title}</h3>
-                    <p className="text-xl font-semibold text-purple-700 dark:text-purple-300">{company}</p>
+                    <h3 className="font-wide text-2xl font-extrabold text-k-ink">{title}</h3>
+                    <p className="text-xl font-semibold text-k-amberink">{company}</p>
                 </div>
-                <p className="font-medium text-gray-600 dark:text-gray-400">{dates}</p>
+                <p className="font-medium text-k-muted">{dates}</p>
             </div>
-            <ul className="space-y-3 text-gray-700 dark:text-gray-300">
+            <ul className="space-y-3 text-k-ink/85">
                 {bullets.map((b, i) => (
                     <li key={i} className="flex items-start">
-                        <span className="mr-2 mt-1 text-pink-500" aria-hidden="true">▶</span>
+                        <span className="mr-3 mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-k-amber" aria-hidden="true" />
                         <p>{b}</p>
                     </li>
                 ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-2">
                 {tech.map((t) => (
-                    <span key={t} className="rounded-full bg-purple-100 px-3 py-1 text-sm font-medium text-purple-800 dark:bg-purple-900/40 dark:text-purple-200">{t}</span>
+                    <span key={t} className="rounded-md bg-k-ink/5 px-2.5 py-1 text-sm font-medium text-k-ink ring-1 ring-inset ring-k-line">{t}</span>
                 ))}
             </div>
             {children}
@@ -51,7 +51,7 @@ function Job({ title, company, dates, bullets, tech, children }: {
 export default function WorkExperience() {
     return (
         <section id="experience" className="mx-auto max-w-5xl px-4 py-12">
-            <h2 className="mb-10 text-center text-3xl font-bold text-gray-900 dark:text-white">Work experience</h2>
+            <h2 className="mb-10 font-wide text-3xl font-extrabold text-k-ink md:text-4xl">Work experience</h2>
             <div className="space-y-8">
                 <Job
                     title="Software Developer"
@@ -61,15 +61,15 @@ export default function WorkExperience() {
                     tech={['C++', 'Qt / QML', 'Python', 'OPC UA', 'Embedded Linux', 'React', 'Node.js', 'PostgreSQL', 'Docker', 'Azure DevOps']}
                 >
                     <p className="mt-6">
-                        <Link href="/hmi" className="font-semibold text-pink-600 underline-offset-4 hover:underline dark:text-pink-400">
-                            Read the case study: building operator screens for heavy machines →
+                        <Link href="/hmi" className="font-semibold text-k-ink underline decoration-k-amber decoration-2 underline-offset-4 hover:decoration-4">
+                            Read the case study: building operator screens for heavy machines
                         </Link>
                     </p>
-                    <details className="mt-6 rounded-2xl bg-gradient-to-br from-gray-900 to-black p-6 text-white">
+                    <details className="mt-6 rounded-2xl bg-k-panel p-6 text-k-onpanel">
                         <summary className="cursor-pointer font-semibold">Interactive demo: 3D point cloud viewer</summary>
                         <div className="mt-4">
                             <CompactPointCloudDemo />
-                            <p className="mt-4 text-sm text-gray-300">A small browser version of the kind of point cloud clustering and reporting tool I built in Python with Open3D. Sample data only.</p>
+                            <p className="mt-4 text-sm text-k-onpanel/75">A small browser version of the kind of point cloud clustering and reporting tool I built in Python with Open3D. Sample data only.</p>
                         </div>
                     </details>
                 </Job>

@@ -85,7 +85,7 @@ export default function Goodsprout() {
                 themeColor="#2B7339"
             />
             <SiteNav />
-            <main>
+            <main id="main">
                 {/* Hero */}
                 <section className="mx-auto max-w-6xl px-4 pt-12 pb-14 md:pt-20">
                     <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1fr_1.1fr]">
