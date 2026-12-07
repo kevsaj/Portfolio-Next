@@ -184,7 +184,7 @@ export default function Goodsprout() {
                 <ScrollAnimation animation="fadeInUp">
                     <section id="tech" className="scroll-mt-24 mx-auto max-w-6xl px-4 py-14">
                         <div className="mx-auto mb-10 max-w-2xl text-center">
-                            <p className="text-sm font-semibold uppercase tracking-widest text-pink-600 dark:text-pink-400">Under the hood</p>
+                            <p className="text-sm font-semibold uppercase tracking-widest text-pink-800 dark:text-pink-300">Under the hood</p>
                             <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">How I built Goodsprout</h2>
                             <p className="mt-4 text-gray-600 dark:text-gray-300">
                                 Offline-first, with privacy built into the architecture rather than promised in a policy.

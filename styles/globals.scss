@@ -96,6 +96,120 @@ body {
   }
 }
 
+/*
+ * Living background (components/Backdrop.tsx). Four large, blurred colour fields drift
+ * on long, out-of-step loops so the page never looks the same twice, the way the old
+ * mesh gradient did, but in the studio palette.
+ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: rgb(var(--k-bg));
+  --field-alpha: 0.65;
+}
+
+.dark .backdrop {
+  --field-alpha: 0.38;
+}
+
+.backdrop-field {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: var(--field-alpha);
+  will-change: transform;
+}
+
+.backdrop-field--amber {
+  top: -18vmax;
+  left: -12vmax;
+  background: radial-gradient(circle at center, rgb(var(--k-amber) / 0.75), transparent 62%);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+
+.backdrop-field--steel {
+  top: 8vmax;
+  right: -22vmax;
+  background: radial-gradient(circle at center, hsl(212 62% 64% / 0.8), transparent 62%);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+
+.backdrop-field--go {
+  bottom: -26vmax;
+  left: 18vmax;
+  background: radial-gradient(circle at center, rgb(var(--k-go) / 0.45), transparent 62%);
+  animation: drift-c 53s ease-in-out infinite alternate;
+}
+
+.backdrop-field--dusk {
+  bottom: -14vmax;
+  right: -8vmax;
+  width: 48vmax;
+  height: 48vmax;
+  background: radial-gradient(circle at center, hsl(16 85% 68% / 0.55), transparent 62%);
+  animation: drift-d 61s ease-in-out infinite alternate;
+}
+
+/* Faint grid, strongest in the middle of the screen and fading out to the edges. */
+.backdrop-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--k-ink) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--k-ink) / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 85%);
+}
+
+/* A soft lamp that follows the pointer and brings the grid under it into focus. */
+.backdrop-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgb(var(--k-amber) / 0.22), transparent 70%);
+}
+
+.backdrop[data-pointer="on"] .backdrop-light {
+  opacity: 1;
+}
+
+@keyframes drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18vw, 10vh, 0) scale(1.15); }
+  100% { transform: translate3d(32vw, -4vh, 0) scale(0.95); }
+}
+
+@keyframes drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-22vw, 18vh, 0) scale(0.9); }
+  100% { transform: translate3d(-10vw, 40vh, 0) scale(1.1); }
+}
+
+@keyframes drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(24vw, -20vh, 0) scale(0.9); }
+  100% { transform: translate3d(-14vw, -34vh, 0) scale(1.15); }
+}
+
+@keyframes drift-d {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-30vw, -12vh, 0) scale(1.2); }
+  100% { transform: translate3d(-48vw, 6vh, 0) scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop-field {
+    animation: none;
+  }
+}
+
 a {
   color: inherit;
   text-decoration: none;
