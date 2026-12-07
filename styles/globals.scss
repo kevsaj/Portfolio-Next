@@ -85,6 +85,18 @@ body {
   background-size: 24px 24px;
 }
 
+/* Service tiles settle in when a tab is picked (motion that answers a click). */
+.svc-enter > li {
+  animation: svc-in 0.35s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes svc-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
 /* Data moving along the console's wires. Off when reduced motion is requested. */
 .wire-flow {
   animation: wire-flow 1.2s linear infinite;
