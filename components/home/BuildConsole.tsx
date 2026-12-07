@@ -48,7 +48,7 @@ const HUB = { x: 250, y: 150 };
 const byId = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 
 export default function BuildConsole() {
-    const [on, setOn] = useState<string[]>(['website', 'app', 'database']);
+    const [on, setOn] = useState<string[]>(['website', 'app', 'api', 'database']);
     const toggle = (id: string) => setOn((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
     const selected = PARTS.filter((p) => on.includes(p.id));
 
