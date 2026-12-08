@@ -26,7 +26,7 @@ export default function LegalPage({ title, description, path, updated, summary, 
                     ← LoopBot
                 </Link>
                 <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-4xl">{title}</h1>
-                <p className="mt-2 text-sm italic text-gray-500 dark:text-gray-400">Last updated: {updated}</p>
+                <p className="mt-2 text-sm italic text-k-muted">Last updated: {updated}</p>
                 {summary && (
                     <div className="mt-6 rounded-2xl border border-teal-200 bg-teal-50/80 p-5 text-gray-800 dark:border-[#7ff2e0]/30 dark:bg-[#1b1d2a] dark:text-[#ece6f5]">
                         {summary}

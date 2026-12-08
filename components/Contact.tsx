@@ -32,8 +32,8 @@ export default function Contact() {
             const picked = (e as CustomEvent<string[]>).detail ?? [];
             setParts(picked);
             setFormData((prev) => {
-                const intro = `Hi Kevin, I'd like to build: ${picked.join(', ')}.\n\n`;
-                const rest = prev.message.replace(/^Hi Kevin, I'd like to build: .*\.\n\n/, '');
+                const intro = `Hi Kevin, I’d like to build: ${picked.join(', ')}.\n\n`;
+                const rest = prev.message.replace(/^Hi Kevin, I’d like to build: .*\.\n\n/, '');
                 return { ...prev, message: intro + rest };
             });
         };
@@ -188,14 +188,14 @@ export default function Contact() {
 
     if (isSuccess) {
         return (
-            <section id="contact" className="mx-auto max-w-3xl px-4 py-20">
+            <section id="contact" className="mx-auto max-w-3xl px-4 py-14 md:py-20">
                 <div className="rounded-2xl border border-k-line bg-k-surface p-10" role="status">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-k-go text-white" aria-hidden="true">
                         <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
                     </span>
                     <h2 className="font-wide mt-6 text-3xl font-extrabold text-k-ink">Message sent</h2>
                     <p className="mt-3 text-lg text-k-muted">
-                        Thanks for reaching out. I&apos;ll reply within 24 hours with next steps and my direct number so we can set up a free call.
+                        Thanks for reaching out. I’ll reply within 24 hours with next steps and my direct number so we can set up a free call.
                     </p>
                     <button type="button" onClick={() => setIsSuccess(false)} className="mt-8 inline-flex min-h-12 items-center rounded-lg border border-k-ink/25 px-5 font-semibold text-k-ink hover:border-k-ink">
                         Send another message
@@ -206,13 +206,13 @@ export default function Contact() {
     }
 
     return (
-        <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-4 py-20">
+        <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-6xl px-4 py-14 md:py-20">
             <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
                 <div>
-                    <h2 id="contact-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">Let&apos;s build something together</h2>
+                    <h2 id="contact-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">Let’s build something together</h2>
                     <p className="mt-5 text-lg leading-relaxed text-k-muted">
-                        Whether it&apos;s a brand-new idea or something online that just isn&apos;t working, tell me about it.
-                        The first conversation is free, and you&apos;ll get a clear plan and quote before any work starts.
+                        Whether it’s a brand-new idea or something online that just isn’t working, tell me about it.
+                        The first conversation is free, and you’ll get a clear plan and quote before any work starts.
                     </p>
                     <dl className="mt-10 divide-y divide-k-line border-y border-k-line">
                         <div className="py-4">
@@ -225,7 +225,7 @@ export default function Contact() {
                         </div>
                         <div className="py-4">
                             <dt className="text-sm font-medium text-k-muted">Prefer a phone call?</dt>
-                            <dd className="text-k-ink">Send the form and I&apos;ll reply within 24 hours with my direct number.</dd>
+                            <dd className="text-k-ink">Send the form and I’ll reply within 24 hours with my direct number.</dd>
                         </div>
                         <div className="py-4">
                             <dt className="text-sm font-medium text-k-muted">Based in</dt>

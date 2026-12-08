@@ -8,12 +8,12 @@ const reasons = [
 
 export default function WhyMe() {
     return (
-        <section aria-labelledby="why-title" className="mx-auto max-w-6xl px-4 py-20">
+        <section aria-labelledby="why-title" className="mx-auto max-w-6xl px-4 py-14 md:py-20">
             <div className="grid items-start gap-12 md:grid-cols-[1fr_1.4fr]">
                 <div>
                     <h2 id="why-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">Built by someone who does this every day</h2>
                     <p className="mt-5 text-lg text-k-muted">
-                        I&apos;m not an agency with layers of account managers. You work directly with me, the person writing your code.
+                        I’m not an agency with layers of account managers. You work directly with me, the person writing your code.
                     </p>
                     <p className="mt-6 flex flex-col gap-2">
                         <Link href="/about" className="font-semibold text-k-ink underline decoration-k-amber decoration-2 underline-offset-4 hover:decoration-4">Read my background</Link>

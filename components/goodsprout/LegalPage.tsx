@@ -24,7 +24,7 @@ export default function LegalPage({ title, description, path, effective, summary
                     ← Goodsprout
                 </Link>
                 <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-4xl">Goodsprout {title}</h1>
-                <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Effective {effective}</p>
+                <p className="mt-2 text-sm text-k-muted">Effective {effective}</p>
                 <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-5 text-gray-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-gray-200">
                     {summary}
                 </div>

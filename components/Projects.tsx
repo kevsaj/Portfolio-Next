@@ -32,9 +32,9 @@ const featured = [
 ];
 
 const earlier = [
-    { name: 'Dev Web', body: 'A portal for developers to find news, job postings and industry podcasts in one place.', stack: 'MongoDB, Express, React, Node', href: 'https://github.com/kevsaj/Dev-Web', img: '/assets/DevWeb.webp' },
-    { name: 'SpaceBook', body: 'A small social network that pulls in news, GIFs and weather through REST APIs while you chat with friends.', stack: 'JavaScript, Sass, MySQL', href: 'https://github.com/kevsaj/Spacebook', img: '/assets/SpaceBook.webp' },
-    { name: 'PerfectPairings', body: 'Pick a dish and get the perfect drink to go with it, plus a GIF to seal the deal.', stack: 'HTML, CSS, JavaScript, REST APIs', href: 'https://github.com/nagck/perfectpairings', img: '/assets/PerfectPairings.webp' },
+    { name: 'Dev Web', body: 'A portal for developers to find news, job postings and industry podcasts in one place.', stack: 'MongoDB, Express, React, Node', href: 'https://github.com/kevsaj/Dev-Web', img: '/assets/DevWeb-thumb.webp' },
+    { name: 'SpaceBook', body: 'A small social network that pulls in news, GIFs and weather through REST APIs while you chat with friends.', stack: 'JavaScript, Sass, MySQL', href: 'https://github.com/kevsaj/Spacebook', img: '/assets/SpaceBook-thumb.webp' },
+    { name: 'PerfectPairings', body: 'Pick a dish and get the perfect drink to go with it, plus a GIF to seal the deal.', stack: 'HTML, CSS, JavaScript, REST APIs', href: 'https://github.com/nagck/perfectpairings', img: '/assets/PerfectPairings-thumb.webp' },
 ];
 
 /** A tiny drawing of an operator display, standing in for an app icon on the HMI case study. */
@@ -55,8 +55,8 @@ function HmiIcon() {
 
 function Projects() {
     return (
-        <section id="work" aria-labelledby="work-title" className="mx-auto max-w-6xl px-4 py-20">
-            <h2 id="work-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">Things I&apos;ve built</h2>
+        <section id="work" aria-labelledby="work-title" className="mx-auto max-w-6xl px-4 py-14 md:py-20">
+            <h2 id="work-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">Things I’ve built</h2>
             <p className="mt-4 max-w-2xl text-lg text-k-muted">Two products I designed, built and shipped on my own, and the kind of software I write at work.</p>
 
             <ul className="mt-12 border-t border-k-line">
@@ -89,7 +89,7 @@ function Projects() {
             <ul className="mt-6 grid gap-6 md:grid-cols-3">
                 {earlier.map((p) => (
                     <li key={p.name} className="flex gap-4">
-                        <Image src={p.img} alt={`${p.name} demo`} width={80} height={80} className="h-20 w-20 shrink-0 rounded-xl object-cover" unoptimized />
+                        <Image src={p.img} alt={`${p.name} screenshot`} width={80} height={80} className="h-20 w-20 shrink-0 rounded-xl object-cover" unoptimized />
                         <div>
                             <p className="font-semibold text-k-ink">{p.name}</p>
                             <p className="mt-1 text-[0.95rem] text-k-muted">{p.body}</p>

@@ -33,8 +33,8 @@ const columns: { title: string; links: { href: string; label: string; external?:
 export default function Footer() {
     return (
         <footer className="mt-12 border-t border-k-line/70 bg-k-surface/60">
-            <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-                <div>
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-12 md:gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+                <div className="col-span-2 md:col-span-1">
                     <div className="flex items-center gap-2.5">
                         <Logo className="h-9 w-9" />
                         <span className="font-wide text-lg font-extrabold">KIS Studios</span>

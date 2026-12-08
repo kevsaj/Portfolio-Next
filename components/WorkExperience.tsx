@@ -3,7 +3,7 @@ import CompactPointCloudDemo from './CompactPointCloudDemo';
 
 const maclean = [
     <>Develop <strong>operator HMIs for underground mining machines</strong>, including a battery-electric grader: in-cab displays in <strong>C++ and Qt/QML</strong> on embedded Linux, built from a shared library of gauges, indicators and status bars.</>,
-    <>Built the data layer that connects the display to the machine&apos;s controller over <strong>OPC UA</strong>, so live machine signals such as speed, steering, battery and faults reach the screen reliably.</>,
+    <>Built the data layer that connects the display to the machine’s controller over <strong>OPC UA</strong>, so live machine signals such as speed, steering, battery and faults reach the screen reliably.</>,
     <>Designed <strong>battery status and health screens</strong> for an electric machine, working with controls engineers to get the right signals and units from the controller.</>,
     <>Found and fixed a <strong>crash in the live-data subscription code</strong>, then added a regression test that reproduces the fault so it cannot come back unnoticed.</>,
     <>Write release <strong>test plans</strong> with QA and controls engineers and run them on hardware simulation boards, catching defects before software reaches a machine.</>,

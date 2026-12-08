@@ -32,7 +32,12 @@ export default function Education() {
                 <div className="rounded-2xl border border-k-line bg-k-surface/70 p-5">
                     <h3 className="mb-3 font-bold text-k-ink">Certifications</h3>
                     <ul className="space-y-2 text-sm text-k-ink/85">
-                        {certifications.map((c) => <li key={c}>• {c}</li>)}
+                        {certifications.map((c) => (
+                            <li key={c} className="flex items-start">
+                                <span className="mr-3 mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-k-amber" aria-hidden="true" />
+                                <span>{c}</span>
+                            </li>
+                        ))}
                     </ul>
                 </div>
             </div>

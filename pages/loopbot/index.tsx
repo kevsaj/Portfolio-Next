@@ -39,17 +39,23 @@ const OG_ALT = 'LoopBot, a small cream robot with a teal eye, next to the words 
 
 const features = [
     {
-        icon: '🧩',
+        icon: (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h3a2 2 0 1 1 4 0h3v3a2 2 0 1 0 0 4v3h-3a2 2 0 1 0-4 0H4z" /><path d="M14 10h3a2 2 0 1 1 0 4h-3" /></svg>
+        ),
         title: 'Real coding ideas, no jargon.',
         body: 'Sequences, loops, functions, if/else and while loops, introduced one at a time, so each idea clicks before the next one arrives.',
     },
     {
-        icon: '💡',
+        icon: (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6" /><path d="M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></svg>
+        ),
         title: 'Small floors, big “aha” moments.',
         body: 'Every floor fits on one screen. Some teach a new idea without a single word of text. Clear it in as few blocks as possible to earn all three stars.',
     },
     {
-        icon: '</>',
+        icon: (
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="m8 8-4 4 4 4" /><path d="m16 8 4 4-4 4" /><path d="m13.5 5-3 14" /></svg>
+        ),
         title: 'See the real code.',
         body: 'Every program you build has a read-only code view. On the top floors, you can type the code yourself.',
     },
@@ -362,8 +368,8 @@ function ItchDemo() {
             ) : (
                 <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={HERO_POSTER} alt="" width={540} height={1080} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-40" />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-[#1b1d2a]/30 to-[#1b1d2a]/80 p-6 text-center">
+                    <img src={HERO_POSTER} alt="" width={540} height={1080} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-30" />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-[#1b1d2a]/60 to-[#1b1d2a]/90 p-6 text-center">
                         <Image src="/loopbot/icon-512.webp" alt="" width={128} height={128} className="h-24 w-24 rounded-3xl shadow-xl md:h-32 md:w-32" unoptimized />
                         {ITCH_EMBED_URL ? (
                             <button type="button" onClick={() => setLoaded(true)} className={`h-12 rounded-xl bg-[#7ff2e0] px-8 text-lg font-bold text-[#1b1d2a] shadow-lg transition hover:scale-105 ${focusRing}`}>
@@ -374,7 +380,7 @@ function ItchDemo() {
                                 ▶ Play LoopBot
                             </a>
                         )}
-                        <p className="text-sm text-[#ece6f5]/80">Floors 1 to 10 · Free</p>
+                        <p className="rounded-full bg-[#1b1d2a]/80 px-3 py-1 text-sm font-semibold text-[#ece6f5]">Floors 1 to 10 · Free</p>
                     </div>
                 </>
             )}
