@@ -6,9 +6,9 @@ export default function GoodsproutTerms() {
     return (
         <LegalPage
             title="Terms of Service"
-            description="The terms for using Goodsprout, the 60-second daily gratitude, self-kindness and green living journal, and the optional Goodsprout Plus subscription."
+            description="The terms for using Goodsprout, the 60-second daily gratitude, self-kindness and green living journal. Goodsprout is free, with nothing locked."
             path="/goodsprout/terms"
-            effective="November 5, 2026"
+            effective="December 8, 2026"
             summary={
                 <p>
                     <strong>The short version:</strong> Goodsprout is a personal wellbeing journal. Use it kindly, your
@@ -29,7 +29,8 @@ export default function GoodsproutTerms() {
 
             <h2>Your content</h2>
             <p>
-                Everything you write in Goodsprout belongs to you. It is stored on your device, and we don&apos;t receive it.
+                Everything you write or record in Goodsprout belongs to you, including your entries, voice notes and habits.
+                It is stored on your device, and we don&apos;t receive it.
                 You are responsible for keeping your own backups and recovery key. If you lose your phone, your recovery key
                 or an encrypted backup&apos;s key, we cannot recover your entries.
             </p>
@@ -38,7 +39,22 @@ export default function GoodsproutTerms() {
             <p>
                 Goodsprout offers general wellbeing prompts and information. It is not a medical, psychological or crisis
                 service and does not replace professional care. The guides (Maya, Nana June and Grandpa Hari) are fictional
-                characters. If you are in crisis, call or text 9-8-8 in Canada or the US, or your local emergency number.
+                characters whose pre-written words were created with AI assistance; they are not real people or therapists.
+                If you are in crisis, call or text 9-8-8 in Canada or the US, or your local emergency number.
+            </p>
+
+            <h2>Habits and quitting support</h2>
+            <p>
+                The habits feature, including support for cutting back or quitting, shares general, research-based
+                information. It is not medical advice or treatment. Stopping some substances suddenly can be dangerous: if
+                stopping makes you feel unwell, or you drink heavily every day, talk to a doctor before you stop.
+            </p>
+
+            <h2>Voice notes and transcripts</h2>
+            <p>
+                &quot;Turn into text&quot; uses your phone&apos;s own offline speech recognition. Transcripts can contain
+                mistakes, so check anything that matters to you. Voice notes are not part of backups or exports yet, so they
+                are lost if you lose or reset your phone.
             </p>
 
             <h2>Environmental figures</h2>
@@ -46,12 +62,12 @@ export default function GoodsproutTerms() {
                 CO₂ and impact numbers shown in the app are rough estimates for encouragement, not precise measurements.
             </p>
 
-            <h2>Goodsprout Plus</h2>
+            <h2>Free, with optional tips</h2>
             <p>
-                Goodsprout Plus is an optional subscription sold through Google Play or the Apple App Store. Prices are shown
-                in the app before you buy. Subscriptions renew automatically until you cancel in your store account settings
-                at least 24 hours before the renewal date. Free trials convert to a paid subscription unless cancelled before
-                they end. Refunds are handled by the store under its refund policy.
+                Goodsprout is free. There is no subscription and nothing is locked. Some versions of the app let you leave an
+                optional tip through Google Play or the Apple App Store. Tips are voluntary, unlock nothing and don&apos;t
+                change how the app works for you. The store shows the price before you pay, and refunds are handled by the
+                store under its refund policy.
             </p>
 
             <h2>Acceptable use</h2>
