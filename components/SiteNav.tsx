@@ -39,7 +39,7 @@ export default function SiteNav() {
             >
                 Skip to content
             </a>
-            <header className="sticky top-0 z-50 border-b border-k-line/70 bg-k-bg/90 backdrop-blur supports-[backdrop-filter]:bg-k-bg/75">
+            <header className="sticky top-0 z-50 border-b border-k-line/70 bg-k-bg/90 backdrop-blur supports-[backdrop-filter]:bg-k-bg/[0.88]">
                 <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3" aria-label="Main">
                     <Link href="/" className="flex items-center gap-2.5 rounded-lg" onClick={() => setOpen(false)}>
                         <Logo className="h-9 w-9" />

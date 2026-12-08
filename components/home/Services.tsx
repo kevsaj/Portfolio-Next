@@ -87,7 +87,7 @@ export default function Services() {
     };
 
     return (
-        <section id="services" aria-labelledby="services-title" className="mx-auto max-w-6xl px-4 py-20">
+        <section id="services" aria-labelledby="services-title" className="mx-auto max-w-6xl px-4 py-14 md:py-20">
             <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-end">
                 <h2 id="services-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">If it lives online, I can build it</h2>
                 <p className="max-w-xl text-lg text-k-muted">
@@ -143,7 +143,7 @@ export default function Services() {
                         ))}
                     </ul>
                     <p className="mt-5 text-k-ink">
-                        Don&apos;t see it here?{' '}
+                        Don’t see it here?{' '}
                         <a href="#contact" className="font-semibold underline decoration-k-amber decoration-2 underline-offset-4 hover:decoration-4">Ask anyway</a>. The answer is usually yes.
                     </p>
                 </div>

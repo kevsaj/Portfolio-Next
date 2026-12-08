@@ -169,10 +169,10 @@ export default function BuildConsole() {
 
                 <div className="mt-5 rounded-lg bg-k-onpanel/5 p-4" aria-live="polite">
                     {selected.length === 0 ? (
-                        <p className="text-k-onpanel/80">Nothing switched on yet. Not sure what you need? That&apos;s what the free call is for.</p>
+                        <p className="text-k-onpanel/80">Nothing switched on yet. Not sure what you need? That’s what the free call is for.</p>
                     ) : (
                         <>
-                            <p className="font-semibold">What you&apos;d get</p>
+                            <p className="font-semibold">What you’d get</p>
                             <ul className="mt-2 space-y-1.5 text-[0.95rem] text-k-onpanel/80">
                                 {selected.map((p) => (
                                     <li key={p.id} className="flex gap-2">

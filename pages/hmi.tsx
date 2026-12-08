@@ -17,7 +17,7 @@ const layers = [
   { name: 'Machine controller (PLC)', body: 'Reads sensors and drives the machine. It is the source of truth for every value on screen.' },
   { name: 'OPC UA', body: 'An industrial standard for publishing machine data. The display subscribes to the signals it needs and is told when they change.' },
   { name: 'Data layer (C++)', body: 'Checks each incoming value: right type, sensible range, good status. Bad or missing data is flagged instead of shown as if it were real.' },
-  { name: 'View models (C++)', body: 'Turn raw signals into things an operator cares about: "parking brake on", "battery at 62%", "door open".' },
+  { name: 'View models (C++)', body: 'Turn raw signals into things an operator cares about: “parking brake on”, “battery at 62%”, “door open”.' },
   { name: 'Screens (Qt / QML)', body: 'Reusable gauges, indicators and warning bars, laid out so the important thing is readable in a glance.' },
 ]
 
@@ -34,13 +34,13 @@ const stories = [
     body: [
       'A display was restarting on its own on the test bench. Nothing failed in normal testing.',
       'I traced it to one signal that the controller sometimes published with no value at all. The code that handled live updates assumed there was always something there, and fell over when there was not.',
-      'The fix was a few lines: treat "no value" the same as "bad value" and show the gauge as unavailable. The more useful part was the test. I added a fake signal to our test server that sends exactly that empty value, wrote a test around it, and confirmed the test crashes on the old code and passes on the new code. That fault now gets caught automatically.',
+      'The fix was a few lines: treat “no value” the same as “bad value” and show the gauge as unavailable. The more useful part was the test. I added a fake signal to our test server that sends exactly that empty value, wrote a test around it, and confirmed the test crashes on the old code and passes on the new code. That fault now gets caught automatically.',
     ],
   },
   {
     title: 'Why the gauge had no decimal places',
     body: [
-      'A battery reading on screen jumped in whole numbers when the design called for decimals. The obvious move was to "fix the display".',
+      'A battery reading on screen jumped in whole numbers when the design called for decimals. The obvious move was to “fix the display”.',
       'Instead I followed the value backwards, from the screen to the data layer to the controller, and found the controller itself was sending whole numbers. No amount of display code could add precision that was never sent.',
       'I wrote up what I found for the controls engineers so the change could be made at the source. Knowing where a problem really lives saves days of patching the wrong layer.',
     ],
@@ -69,7 +69,7 @@ export default function Hmi() {
         <p className="text-sm font-medium text-k-muted">Case study from my work at MacLean Engineering</p>
         <h1 className="font-wide mt-2 text-4xl font-extrabold leading-tight text-k-ink md:text-5xl">Building operator screens for heavy machines</h1>
         <p className="mt-4 text-lg text-k-ink/85">
-          An HMI, or human-machine interface, is the screen an operator uses to run a machine. Since 2021 I&apos;ve worked on five of them for underground
+          An HMI, or human-machine interface, is the screen an operator uses to run a machine. Since 2021 I’ve worked on five of them for underground
           mining equipment, from in-cab displays on a battery-electric grader to tablet software for running machines by remote control.
           This is how that work is put together and what it has taught me.
         </p>

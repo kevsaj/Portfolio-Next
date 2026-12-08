@@ -1,5 +1,3 @@
-import Icons from './Icons';
-
 const groups = [
     { name: 'Languages', items: 'C++, Python, TypeScript, JavaScript, SQL, Java, HTML, CSS' },
     { name: 'HMI & embedded', items: 'Qt, QML, OPC UA, embedded Linux displays, Tkinter, CMake, Protocol Buffers' },
@@ -13,10 +11,9 @@ const groups = [
 
 export default function Skills() {
     return (
-        <section id="skills" className="mx-auto max-w-6xl px-4 py-12">
-            <h2 className="mb-2 font-wide text-3xl font-extrabold text-k-ink md:text-4xl">Skills & tools</h2>
-            <Icons />
-            <dl className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
+        <section id="skills" className="mx-auto max-w-5xl px-4 py-12">
+            <h2 className="mb-6 font-wide text-3xl font-extrabold text-k-ink md:text-4xl">Skills & tools</h2>
+            <dl className="grid gap-4 sm:grid-cols-2">
                 {groups.map((g) => (
                     <div key={g.name} className="rounded-2xl border border-k-line bg-k-surface/70 p-5">
                         <dt className="font-bold text-k-ink">{g.name}</dt>

@@ -7,9 +7,9 @@ const steps = [
 
 export default function Process() {
     return (
-        <section id="process" aria-labelledby="process-title" className="mx-auto max-w-6xl px-4 py-20">
+        <section id="process" aria-labelledby="process-title" className="mx-auto max-w-6xl px-4 py-14 md:py-20">
             <h2 id="process-title" className="font-wide text-3xl font-extrabold text-k-ink md:text-5xl">From idea to launch</h2>
-            <p className="mt-4 max-w-xl text-lg text-k-muted">Four steps, and you always know which one we&apos;re on.</p>
+            <p className="mt-4 max-w-xl text-lg text-k-muted">Four steps, and you always know which one we’re on.</p>
             <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
                 {/* The track that joins the steps: vertical on phones, horizontal on wider screens. */}
                 <span className="absolute bottom-4 left-[19px] top-4 w-[3px] bg-k-line md:bottom-auto md:left-5 md:right-5 md:top-[19px] md:h-[3px] md:w-auto" aria-hidden="true" />

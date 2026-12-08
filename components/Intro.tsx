@@ -19,23 +19,23 @@ function Intro() {
                         <span className="h-2 w-2 rounded-full bg-k-go" aria-hidden="true" />
                         Open to software engineering roles
                     </p>
-                    <h1 className="font-wide mt-4 text-4xl font-extrabold leading-tight text-k-ink md:text-5xl">Hi, I&apos;m Kevin Sajan</h1>
+                    <h1 className="font-wide mt-4 text-4xl font-extrabold leading-tight text-k-ink md:text-5xl">Hi, I’m Kevin Sajan</h1>
                     <p className="mt-2 text-lg text-k-muted">Software developer for machine HMIs and full-stack apps. Greater Toronto Area, on-site, hybrid or remote.</p>
                     <div className="mt-6 space-y-4 text-k-ink/85">
                         <p>
                             I build the screens people use to run heavy machines. At MacLean Engineering I develop operator HMIs
                             (human-machine interfaces) for underground mining equipment: in-cab displays written in C++ and Qt/QML that
-                            talk to the machine&apos;s controller, and Python software on rugged tablets for running machines by remote control.
+                            talk to the machine’s controller, and Python software on rugged tablets for running machines by remote control.
                         </p>
                         <p>
-                            I&apos;m just as comfortable on the web. I&apos;ve built React front ends, Node and PostgreSQL APIs and Azure
-                            deployments at work, and on my own time I&apos;ve designed, built and shipped two products end to end:{' '}
+                            I’m just as comfortable on the web. I’ve built React front ends, Node and PostgreSQL APIs and Azure
+                            deployments at work, and on my own time I’ve designed, built and shipped two products end to end:{' '}
                             <Link href="/goodsprout" className="font-semibold text-k-ink underline decoration-k-amber decoration-2 underline-offset-4 hover:decoration-4">Goodsprout</Link>, an Android app, and{' '}
                             <Link href="/loopbot" className="font-semibold text-k-ink underline decoration-k-amber decoration-2 underline-offset-4 hover:decoration-4">LoopBot</Link>, a coding puzzle game.
                         </p>
                         <p>
                             Before software I worked in financial advisory and tax at Deloitte, where I started automating my own paperwork
-                            and never stopped. I&apos;m also completing a Master of Data Science at the University of Pittsburgh.
+                            and never stopped. I’m also completing a Master of Data Science at the University of Pittsburgh.
                         </p>
                     </div>
                     <dl className="mt-6 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
