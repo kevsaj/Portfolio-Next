@@ -120,8 +120,8 @@ const faq: { q: string; answer: ReactNode; text: string }[] = [
     },
     {
         q: 'Which devices can I play on?',
-        text: 'Android phones and tablets (Android 7.0 or newer), iPhone and iPad (iOS 15.4 or newer), and any modern web browser for the free 10-floor demo.',
-        answer: 'Android phones and tablets (Android 7.0 or newer), iPhone and iPad (iOS 15.4 or newer), and any modern web browser for the free 10-floor demo.',
+        text: 'iPhone and iPad (iOS 15.4 or newer), free on the App Store. It also runs on Apple silicon Macs. Android phones and tablets (Android 7.0 or newer) are in beta testing on Google Play, and you can join the test below. Any modern web browser can play the free 10-floor demo.',
+        answer: 'iPhone and iPad (iOS 15.4 or newer), free on the App Store. It also runs on Apple silicon Macs. Android phones and tablets (Android 7.0 or newer) are in beta testing on Google Play, and you can join the test below. Any modern web browser can play the free 10-floor demo.',
     },
     {
         q: 'Does it work offline?',
@@ -248,7 +248,7 @@ const jsonLd = [
         author: { '@type': 'Organization', name: 'KIS Studios', url: `${SITE_URL}/` },
         publisher: { '@type': 'Organization', name: 'KIS Studios' },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'CAD', ...(storeUrls.length ? { url: storeUrls[0] } : {}) },
-        ...(ANDROID_LIVE ? { installUrl: LOOPBOT_STATUS.playUrl } : {}),
+        ...(storeUrls.length ? { installUrl: storeUrls[0] } : {}),
         sameAs: [ITCH_URL, GITHUB_URL, ...storeUrls],
     },
     {
@@ -861,7 +861,7 @@ export default function LoopBot() {
                             {ANDROID_LIVE ? (
                                 <a href={LOOPBOT_STATUS.playUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pink-600">Google Play</a>
                             ) : (
-                                <a href="#testers" className="hover:text-pink-600">Google Play: coming soon</a>
+                                <a href="#testers" className="hover:text-pink-600">Google Play: beta</a>
                             )}
                         </li>
                         <li>

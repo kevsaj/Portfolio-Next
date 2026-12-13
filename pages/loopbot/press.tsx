@@ -7,11 +7,12 @@ import { FEATURE_GRAPHIC, LOOPBOT_ICONS, LOOPBOT_THEME_COLOR, OG_IMAGE, PRESS_KI
 
 const facts: [string, string][] = [
     ['Developer', 'KIS Studios (Kevin Sajan), Ontario, Canada'],
-    ['Release date', 'December 2026 (Android, iPhone and iPad)'],
+    ['Release date', 'December 2026 on iPhone and iPad (App Store). Android in beta on Google Play.'],
     ['Platforms', 'Android, iOS, iPadOS, web demo (itch.io)'],
     ['Price', 'Free (Tower 1, 50 floors). Optional one-time purchases planned.'],
     ['Languages', 'English, French'],
     ['Age', '13+'],
+    ['App Store', 'https://apps.apple.com/us/app/loopbot/id6832713890'],
     ['Website', 'https://www.kisstudios.net/loopbot'],
     ['Press contact', CONTACT_EMAIL],
 ];
