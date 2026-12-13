@@ -8,7 +8,9 @@ function Badge({ store, live, href }: { store: 'play' | 'appStore'; live: boolea
     const name = store === 'play' ? 'Google Play' : 'the App Store';
     const art = BADGES[store];
     const verb = store === 'play' ? 'Get it on' : 'Download on';
-    const label = live ? `${verb} ${name}` : `${store === 'play' ? 'Google Play' : 'App Store'}: coming soon`;
+    // Android is in Google Play closed testing: the badge says "Beta" and leads to the tester sign-up.
+    const soonText = store === 'play' ? 'Beta' : 'Coming soon';
+    const label = live ? `${verb} ${name}` : store === 'play' ? 'Google Play: beta, join the Android test' : 'App Store: coming soon';
 
     const inner = art ? (
         // Official artwork, unmodified; only dimmed while not yet live.
@@ -30,7 +32,7 @@ function Badge({ store, live, href }: { store: 'play' | 'appStore'; live: boolea
     const withPill = (
         <span className="inline-flex items-center gap-2">
             {inner}
-            {!live && <span className={pill}>Coming soon</span>}
+            {!live && <span className={pill}>{soonText}</span>}
         </span>
     );
 
@@ -54,12 +56,13 @@ function Badge({ store, live, href }: { store: 'play' | 'appStore'; live: boolea
     );
 }
 
-/** Google Play + App Store badges, driven by LOOPBOT_STATUS. */
+/** Google Play + App Store badges, driven by LOOPBOT_STATUS. A live store comes first. */
 export default function StoreBadges({ className = '' }: { className?: string }) {
+    const play = <Badge key="play" store="play" live={ANDROID_LIVE} href={ANDROID_LIVE ? LOOPBOT_STATUS.playUrl : '#testers'} />;
+    const appStore = <Badge key="appStore" store="appStore" live={IOS_LIVE} href={IOS_LIVE ? LOOPBOT_STATUS.appStoreUrl : undefined} />;
     return (
         <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-            <Badge store="play" live={ANDROID_LIVE} href={ANDROID_LIVE ? LOOPBOT_STATUS.playUrl : '#testers'} />
-            <Badge store="appStore" live={IOS_LIVE} href={IOS_LIVE ? LOOPBOT_STATUS.appStoreUrl : undefined} />
+            {IOS_LIVE && !ANDROID_LIVE ? [appStore, play] : [play, appStore]}
         </div>
     );
 }
@@ -71,6 +74,17 @@ export function StoreLine({ className = '' }: { className?: string }) {
     }
     if (ANDROID_LIVE) {
         return <p className={className}>Free on Android now. Coming soon to iPhone and iPad.</p>;
+    }
+    if (IOS_LIVE) {
+        return (
+            <p className={className}>
+                Out now, free on iPhone and iPad (iOS 15.4 or newer). Android is in beta:{' '}
+                <a href="#testers" className="font-semibold text-[#7ff2e0] underline-offset-2 hover:underline">
+                    join the Android test
+                </a>{' '}
+                to play it early.
+            </p>
+        );
     }
     return (
         <p className={className}>

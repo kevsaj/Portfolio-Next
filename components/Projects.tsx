@@ -5,7 +5,7 @@ const featured = [
     {
         href: '/loopbot',
         name: 'LoopBot',
-        kind: 'Game for web, Android and iPhone',
+        kind: 'Game, out now on iPhone and iPad',
         body: 'A coding puzzle game: program a little robot and climb a 50-floor skyscraper, learning loops, functions and logic on the way.',
         stack: 'React, TypeScript, Phaser, Capacitor',
         cta: 'Play the free demo',

@@ -17,17 +17,16 @@
  */
 export const LOOPBOT_STATUS = {
     android: 'closed-test' as 'closed-test' | 'live',
-    ios: 'in-review' as 'in-review' | 'live',
+    ios: 'live' as 'in-review' | 'live',
     playUrl: 'https://play.google.com/store/apps/details?id=com.kisstudios.loopbot',
-    /** Fill on launch day: https://apps.apple.com/app/id<APPLE_ID> */
-    appStoreUrl: '',
+    appStoreUrl: 'https://apps.apple.com/us/app/loopbot/id6832713890',
     /** Google Form or Google Group join link. While empty, "Join the test" opens an email instead. */
     testerFormUrl: '',
     itchUrl: 'https://kisstudios98.itch.io/loopbot',
 };
 
 /** Numeric Apple ID (from appStoreUrl). Adds the Smart App Banner on iPhone once iOS is live. */
-export const APPLE_APP_ID = '';
+export const APPLE_APP_ID = '6832713890';
 
 export const ANDROID_LIVE = LOOPBOT_STATUS.android === 'live';
 export const IOS_LIVE = LOOPBOT_STATUS.ios === 'live' && LOOPBOT_STATUS.appStoreUrl !== '';
