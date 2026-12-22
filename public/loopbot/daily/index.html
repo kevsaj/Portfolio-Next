@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b1d2a" />
+    <title>LoopBot Daily: a robot puzzle a day</title>
+    <meta name="description" content="A new coding puzzle every day. Guide LoopBot to the exit with as few blocks as you can, then share your result. Free in your browser, no sign-up." />
+    <link rel="canonical" href="https://www.kisstudios.net/loopbot/daily" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KIS Studios" />
+    <meta property="og:title" content="LoopBot Daily: a robot puzzle a day" />
+    <meta property="og:description" content="A new coding puzzle every day. Guide LoopBot to the exit with as few blocks as you can, then share your result. Free in your browser, no sign-up." />
+    <meta property="og:url" content="https://www.kisstudios.net/loopbot/daily" />
+    <meta property="og:image" content="https://www.kisstudios.net/loopbot/daily/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="apple-itunes-app" content="app-id=6832713890" />
+    <style>
+      /* The splash: the same dusk sky, LoopBot and wordmark as the native launch screen (all drawn from
+         scripts/icons/bot.mjs), drawn before
+         any code loads, so the hand-off from the phone's splash to the game has no blank moment. */
+      html, body { margin: 0; height: 100%; background: #2b2546; }
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        background: radial-gradient(circle at 50% 40%, rgba(127, 242, 224, 0.2), rgba(127, 242, 224, 0) 50vmin),
+          linear-gradient(180deg, #2a2445 0%, #3b2e58 45%, #4d3a6a 62%, #a46a76 100%);
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+      #splash.gone { opacity: 0; }
+      .reduce-motion #splash { transition: none; }
+      #splash svg { width: 30vmin; max-width: 170px; height: auto; }
+      #splash p {
+        margin: 0; font: 800 clamp(40px, 11vmin, 72px) / 1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        letter-spacing: -0.02em; color: #f6f1e6;
+      }
+      #splash p span { color: #7ff2e0; }
+    </style>
+    <script type="module" crossorigin src="/loopbot/daily/assets/index-B_plGxQN.js"></script>
+    <link rel="stylesheet" crossorigin href="/loopbot/daily/assets/index-llrMdrYm.css">
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <svg viewBox="-60 -70 120 140"><path d="M-36.12,53.33a36.12,4.73 0 1 1 72.24,0a36.12,4.73 0 1 1 -72.24,0z" fill="#000000" fill-opacity="0.22"/><path d="M0,-58.47h0a2.58,2.58 0 0 1 2.58,2.58v15.48a2.58,2.58 0 0 1 -2.58,2.58h0a2.58,2.58 0 0 1 -2.58,-2.58v-15.48a2.58,2.58 0 0 1 2.58,-2.58z" fill="#bfb193"/><path d="M-7.74,-60.19a7.74,7.74 0 1 1 15.48,0a7.74,7.74 0 1 1 -15.48,0z" fill="#7ff2e0"/><path d="M-4.945,-62.77a2.58,2.58 0 1 1 5.16,0a2.58,2.58 0 1 1 -5.16,0z" fill="#ecfffc"/><path d="M-24.08,3.45h48.16a8.17,8.17 0 0 1 8.17,8.17v32.68a8.17,8.17 0 0 1 -8.17,8.17h-48.16a8.17,8.17 0 0 1 -8.17,-8.17v-32.68a8.17,8.17 0 0 1 8.17,-8.17z" fill="#c9bea6"/><path d="M-24.08,3.45h48.16a8.17,8.17 0 0 1 8.17,8.17v25.8a8.17,8.17 0 0 1 -8.17,8.17h-48.16a8.17,8.17 0 0 1 -8.17,-8.17v-25.8a8.17,8.17 0 0 1 8.17,-8.17z" fill="#ece5d4"/><path d="M-32.25,6.89h64.5v6.45h-64.5z" fill="#000000" fill-opacity="0.08"/><path d="M-19.995,27.1a4.515,4.515 0 1 1 9.03,0a4.515,4.515 0 1 1 -9.03,0z" fill="#f2a93b"/><path d="M-30.1,-42.775h60.2a10.75,10.75 0 0 1 10.75,10.75v30.53a10.75,10.75 0 0 1 -10.75,10.75h-60.2a10.75,10.75 0 0 1 -10.75,-10.75v-30.53a10.75,10.75 0 0 1 10.75,-10.75z" fill="#c9bea6"/><path d="M-30.1,-42.775h60.2a10.75,10.75 0 0 1 10.75,10.75v23.65a10.75,10.75 0 0 1 -10.75,10.75h-60.2a10.75,10.75 0 0 1 -10.75,-10.75v-23.65a10.75,10.75 0 0 1 10.75,-10.75z" fill="#f8f3e8"/><path d="M-16.985,-33.1h33.97a13.545,13.545 0 0 1 13.545,13.545v0a13.545,13.545 0 0 1 -13.545,13.545h-33.97a13.545,13.545 0 0 1 -13.545,-13.545v0a13.545,13.545 0 0 1 13.545,-13.545z" fill="#1f1b33"/><path d="M-13.33,-19.555a17.63,11.18 0 1 1 35.26,0a17.63,11.18 0 1 1 -35.26,0z" fill="#7ff2e0" fill-opacity="0.16"/><path d="M-9.46,-19.555a13.76,8.6 0 1 1 27.52,0a13.76,8.6 0 1 1 -27.52,0z" fill="#7ff2e0"/><path d="M-3.87,-22.35a4.3,2.365 0 1 1 8.6,0a4.3,2.365 0 1 1 -8.6,0z" fill="#ecfffc"/></svg>
+      <p>Loop<span>Bot</span></p>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
