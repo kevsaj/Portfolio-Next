@@ -585,6 +585,13 @@ export default function LoopBot() {
                                     Once you reach Floor 11, a fresh Daily puzzle unlocks every day. Everyone gets the same one. Mondays start
                                     easy, weekends get tricky. Keep your streak going, and earn streak freezes for the days life gets in the way.
                                 </p>
+                                <a
+                                    href="/loopbot/daily"
+                                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-pink-600 px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-pink-700"
+                                >
+                                    ▶ Play today&apos;s puzzle in your browser
+                                </a>
+                                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">Free, no install, no sign-up.</p>
                             </div>
                             {DAILY_IMAGE ? (
                                 <PhoneFrame className="mx-auto w-full max-w-[300px]">

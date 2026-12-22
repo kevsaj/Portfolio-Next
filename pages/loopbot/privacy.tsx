@@ -55,6 +55,12 @@ export default function LoopBotPrivacy() {
                 the app stops sending statistics, deletes its random install ID and discards anything not yet sent. If you turn
                 it back on later, a new, unrelated ID is created.
             </p>
+            <p>
+                <strong>The web Daily puzzle</strong> (kisstudios.net/loopbot/daily) works the same way. It keeps your streak
+                and its random ID in your browser&apos;s local storage (no cookies), may send the same anonymous statistics, plus
+                whether the page was opened from a shared link and whether you tapped a store link. Turn it off in the
+                puzzle&apos;s <strong>Settings &gt; Share anonymous stats</strong>, or clear the site&apos;s data in your browser.
+            </p>
 
             <h3>Feedback you choose to send</h3>
             <p>
